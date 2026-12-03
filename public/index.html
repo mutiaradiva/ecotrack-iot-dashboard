@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack IoT — Pemantauan Pengelolaan Sampah Kota Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/site.css?v=5" />
+</head>
+<body>
+  <!-- FULL-SCREEN REAL BANDUNG MAP LAYER (hanya aktif di Dashboard > Dashboard DLH) -->
+  <div id="bandung-real-map" class="fullscreen-map map-hidden" aria-label="Peta Kota Bandung"></div>
+
+  <!-- FLOATING SITE NAVBAR (3 halaman inti) -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+      <a href="#beranda" class="site-brand">
+        <span class="site-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.5 2.4 7.5 6.4 7.5 11.2A7.5 7.5 0 014.5 14.2C4.5 9.4 7.5 5.4 12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v9m0-4l3-2.5M12 13l-3-2" />
+          </svg>
+        </span>
+        <span class="site-brand-text"><strong>EcoTrack IoT</strong><small>Pemantauan Sampah Kota Bandung</small></span>
+      </a>
+      <nav class="site-links" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active" data-page="beranda">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10" /></svg>
+          Beranda
+        </a>
+        <a href="#profil" class="nav-link" data-page="profil">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Profil &amp; Wilayah
+        </a>
+        <a href="#dashboard" class="nav-link" data-page="dashboard">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Dashboard
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE 1: BERANDA ===================== -->
+  <section id="page-beranda" class="site-page is-active" data-page="beranda">
+    <div class="hero hero-home">
+      <div class="hero-inner">
+        <h1 class="hero-title-xl">Pemantauan Timbulan &amp; Kapasitas Sampah Kota Bandung</h1>
+        <span class="hero-badge">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.5 2.4 7.5 6.4 7.5 11.2A7.5 7.5 0 014.5 14.2C4.5 9.4 7.5 5.4 12 3z" /></svg>
+          Smart Environment • Pilot 5 Titik TPS &amp; Bank Sampah
+        </span>
+        <p class="hero-desc">Sistem pemantauan berbasis Internet of Things (EcoTrack IoT) untuk mencatat berat penerimaan, tingkat kepenuhan titik kumpul, ritase TPA Regional Sarimukti, serta volume sampah teralihkan guna mendukung prioritas pengangkutan DLH Kota Bandung.</p>
+        <div class="hero-cta">
+          <a href="#dashboard" class="btn-hero-primary">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            Jelajahi Dashboard
+          </a>
+          <a href="#profil" class="btn-hero-glass">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            Profil Wilayah
+          </a>
+        </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+
+    <div class="section-wrap pull-up">
+      <div class="stat-cards">
+        <div class="stat-card-lg"><strong>1.496,31</strong><span>ton/hari</span><p>Timbulan sampah Kota Bandung (SIPSN 2025)</p></div>
+        <div class="stat-card-lg"><strong>140</strong><span>rit/hari</span><p>Kuota rata-rata pengiriman ke TPA Regional Sarimukti</p></div>
+        <div class="stat-card-lg"><strong>44,90%</strong><span>organik</span><p>Proporsi terbesar — potensi dialihkan dari sumber</p></div>
+        <div class="stat-card-lg"><strong>5</strong><span>titik pilot</span><p>TPS &amp; Bank Sampah terpantau sensor IoT</p></div>
+      </div>
+    </div>
+
+    <div class="section-wrap">
+      <div class="live-strip">
+        <div>
+          <span class="eyebrow-light">Ringkasan Langsung</span>
+          <h2>Kondisi titik pilot saat ini</h2>
+        </div>
+        <div class="live-items">
+          <div><strong id="home-live-weight">–</strong><small>Total timbulan pilot</small></div>
+          <div><strong id="home-live-alarm">–</strong><small>Titik berstatus ≥80%</small></div>
+          <div><strong id="home-live-ritase">–</strong><small>Ritase TPA hari ini</small></div>
+        </div>
+        <a href="#dashboard" class="btn-dark-pill">Buka Dashboard</a>
+      </div>
+    </div>
+
+    <div class="section-wrap">
+      <span class="eyebrow-dark">Arsitektur Empat Lapis</span>
+      <h2 class="section-title-lg">Alur kerja sistem EcoTrack IoT</h2>
+      <div class="layer-strip">
+        <div class="layer-step"><b>1</b><h4>Perangkat</h4><p>Sensor berat (load cell + HX711), sensor jarak (DFRobot A02YYUW IP67), ESP32, kode QR</p></div>
+        <div class="layer-step"><b>2</b><h4>Jaringan</h4><p>Wi-Fi 2,4 GHz dan pengiriman MQTT berkala dengan local buffer saat putus</p></div>
+        <div class="layer-step"><b>3</b><h4>Platform</h4><p>MQTT Broker, ThingsBoard CE (alarm ≥80%), penyimpanan D1 telemetri &amp; D2 operasional</p></div>
+        <div class="layer-step"><b>4</b><h4>Aplikasi</h4><p>Dashboard DLH, Aplikasi Petugas TPS, serta Peringatan &amp; Laporan CSV</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 2: PROFIL & WILAYAH ===================== -->
+  <section id="page-profil" class="site-page" data-page="profil">
+    <div class="hero hero-banner hero-profil">
+      <div class="hero-inner">
+        <span class="hero-badge">Profil &amp; Wilayah Pilot</span>
+        <h1 class="hero-title-lg">Kota Bandung &amp;<br />Titik Kumpul Pilot</h1>
+        <p class="hero-desc-sm">Kawasan perkotaan terpadat di Jawa Barat dengan 2.548.784 jiwa dan kepadatan 15.233 jiwa/km² (2025).</p>
+      </div>
+    </div>
+
+    <div class="section-wrap">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title-lg">Gambaran Umum Persampahan</h2>
+          <p class="body-text">Berdasarkan penapisan APKL (skor 19) dan pemeringkatan USG (skor 14), pengelolaan sampah ditetapkan sebagai isu prioritas Kota Bandung. Timbulan mencapai 1.496,31 ton/hari (546.151,49 ton/tahun), terdiri atas sampah organik 44,90%, daur ulang 37,87%, dan residu 17,23%.</p>
+          <p class="body-text">Di sisi hilir, kapasitas TPA Regional Sarimukti semakin kritis sehingga pengiriman dibatasi rata-rata 140 rit/hari. EcoTrack IoT dirancang sebagai pilot 5 titik untuk memantau kepenuhan wadah dan memisahkan catatan ritase TPA dari sampah yang berhasil dialihkan.</p>
+        </div>
+        <div class="fact-grid">
+          <div class="fact"><strong>2.548.784</strong><span>jiwa penduduk (2025)</span></div>
+          <div class="fact"><strong>15.233</strong><span>jiwa/km² kepadatan</span></div>
+          <div class="fact"><strong>546.151,49</strong><span>ton timbulan per tahun</span></div>
+          <div class="fact"><strong>37,87%</strong><span>sampah daur ulang</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-wrap alt-bg">
+      <span class="eyebrow-dark">Titik Kumpul Pilot</span>
+      <h2 class="section-title-lg">Lima lokasi pemantauan</h2>
+      <div id="profile-pilot-grid" class="pilot-profile-grid"></div>
+    </div>
+
+    <div class="section-wrap">
+      <span class="eyebrow-dark">Tim Penyusun — Kelompok 13 Kelas B</span>
+      <h2 class="section-title-lg">Identitas proyek &amp; sumber data</h2>
+      <div class="team-grid">
+        <div class="team-card"><span class="avatar-lg">CA</span><strong>Clarissa Aydin Rahmazea</strong><small>5027241014</small></div>
+        <div class="team-card"><span class="avatar-lg">MD</span><strong>Mutiara Diva Jaladitha</strong><small>5027241083</small></div>
+        <div class="team-card"><span class="avatar-lg">BN</span><strong>Binar Najmuddin Mahya</strong><small>5027241101</small></div>
+      </div>
+      <p class="source-note">Sumber utama: Draft Naskah Akademik Perubahan Perda Kota Bandung No. 9/2018 (SIPSN 2025), LKJIP Pemkot Bandung 2024, BPS Kota Bandung Dalam Angka 2026, dan ANTARA (2025).</p>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 3: DASHBOARD (4 MODUL SESUAI BAB 6 PROPOSAL) ===================== -->
+  <section id="page-dashboard" class="site-page page-dash" data-page="dashboard">
+    <div class="hud-shell">
+
+      <!-- SUB-TOOLBAR DASHBOARD (Ramping, tanpa judul ganda, tepat di bawah navbar) -->
+      <div class="hud-topbar">
+        <nav class="hud-nav" aria-label="Menu Dashboard">
+          <button id="nav-overview" class="nav-pill active" data-tab="overview">Dashboard DLH</button>
+          <button id="nav-alerts" class="nav-pill" data-tab="alerts">
+            Detail &amp; Alarm ≥80% <span id="bell-badge" class="pill-count">2</span>
+          </button>
+          <button id="nav-input" class="nav-pill" data-tab="input">Input Petugas TPS</button>
+          <button id="nav-reports" class="nav-pill" data-tab="reports">Laporan &amp; Akses</button>
+        </nav>
+
+        <div class="hud-actions">
+          <span id="conn-badge" class="status-tag">Mode Lokal</span>
+          <button id="btn-recenter-map" class="btn-ghost" type="button">Pusatkan Peta</button>
+          <button id="btn-role-header" class="role-btn" type="button" title="Ubah peran Admin DLH / Operator TPS">
+            <span id="role-avatar" class="role-dot">DLH</span>
+            <span id="role-name">Admin DLH</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD DLH (OVERVIEW + PETA BANDUNG — FR-03, FR-07, GAMBAR 6.1) -->
+      <section id="view-overview" class="command-grid">
+        <!-- 3 KPI Utama Sesuai Proposal -->
+        <div class="kpi-strip">
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Timbulan Pilot (FR-01)</span>
+              <span class="mini-tag tag-sage">5 Titik • Hari Ini</span>
+            </div>
+            <div class="kpi-main">
+              <strong id="kpi-total-weight">4.738</strong>
+              <span class="kpi-unit">kg</span>
+            </div>
+            <div class="kpi-foot">Baseline Kota Bandung: <strong>1.496,31 ton/hari</strong> (SIPSN 2025)</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Ritase TPA Sarimukti (FR-05)</span>
+              <span id="kpi-ritase-pct" class="mini-tag tag-blush">95,7% Kuota</span>
+            </div>
+            <div class="kpi-main">
+              <strong id="kpi-ritase">134</strong>
+              <span class="kpi-unit">/ 140 rit</span>
+            </div>
+            <div class="kpi-foot">Kuota harian TPA Regional Sarimukti</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Sampah Teralihkan (FR-06)</span>
+              <span id="kpi-alert-summary" class="mini-tag tag-contrast">2 Titik ≥80%</span>
+            </div>
+            <div class="kpi-main">
+              <strong id="kpi-diverted" class="txt-sage-dark">2.145</strong>
+              <span class="kpi-unit">kg</span>
+            </div>
+            <div class="kpi-foot">Dialihkan ke Bank Sampah &amp; pengolahan organik</div>
+          </div>
+        </div>
+
+        <!-- Baris Tengah: Kiri Daftar Prioritas + Tengah Peta Asli Bandung + Kanan Komposisi -->
+        <div class="middle-band">
+          <aside class="glass-card side-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Prioritas &amp; Status Titik</h2>
+                <p class="panel-sub">Klik titik untuk fokus peta &amp; tren</p>
+              </div>
+              <input id="global-search" class="mini-search" type="text" placeholder="Cari TPS..." />
+            </div>
+            <div id="capacity-bars-list" class="capacity-list"></div>
+            <div class="panel-legend">
+              <span><i class="swatch sw-sage"></i>Normal (&lt;60%)</span>
+              <span><i class="swatch sw-dark"></i>Waspada</span>
+              <span><i class="swatch sw-contrast"></i>Penuh ≥80%</span>
+            </div>
+          </aside>
+
+          <div class="map-viewport-window">
+            <div id="map-selected-pill" class="map-selected-pill">
+              <div class="min-w-0">
+                <div id="map-pop-title" class="sel-title">TPS Gedebage</div>
+                <div id="map-pop-sub" class="sel-sub">PTS-BDG-01 • 1.380 kg • Jl. Soekarno-Hatta</div>
+              </div>
+              <div class="sel-actions">
+                <span id="map-pop-badge" class="mini-tag tag-contrast">92%</span>
+                <button id="btn-map-detail" class="btn-sage-xs" type="button">Detail</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card side-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Komposisi Sampah</h2>
+                <p class="panel-sub">Kategori FR-02 (SIPSN 2025)</p>
+              </div>
+              <button id="btn-quick-input" class="btn-sage-xs" type="button">+ Input</button>
+            </div>
+            <div class="donut-area">
+              <svg id="composition-donut" viewBox="0 0 220 155" class="donut-svg"></svg>
+              <div class="donut-legend">
+                <div class="dl-row"><span><i class="swatch sw-sage"></i>Organik</span><strong>44,90%</strong></div>
+                <div class="dl-row"><span><i class="swatch sw-sage-soft"></i>Daur Ulang</span><strong>37,87%</strong></div>
+                <div class="dl-row"><span><i class="swatch sw-contrast"></i>Residu (TPA)</span><strong>17,23%</strong></div>
+              </div>
+            </div>
+            <div class="mini-feed-wrap">
+              <div class="mini-feed-head">
+                <span>Catatan Terbaru</span>
+                <button id="btn-see-all-rep" class="link-sage" type="button">Laporan</button>
+              </div>
+              <div id="mini-activity-feed" class="mini-feed"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Baris Bawah: 2 Grafik Operasional Utama Sesuai FR-07 -->
+        <div class="bottom-dock two-charts">
+          <div class="glass-card dock-card">
+            <div class="panel-head">
+              <div>
+                <h2 id="hourly-title" class="panel-title">Tren Kepenuhan — TPS Gedebage</h2>
+                <p class="panel-sub">Telemetri D1 (Garis putus: ambang peringatan 80%)</p>
+              </div>
+              <span id="hourly-now-badge" class="mini-tag tag-contrast">92%</span>
+            </div>
+            <svg id="hourly-line-chart" viewBox="0 0 520 150" class="dock-svg"></svg>
+          </div>
+
+          <div class="glass-card dock-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Rekap Timbulan Pilot</h2>
+                <p id="bar-subtitle" class="panel-sub">5 Titik Pilot • Harian (kg)</p>
+              </div>
+              <div class="period-tabs">
+                <button class="period-btn active" data-period="harian">Harian</button>
+                <button class="period-btn" data-period="mingguan">Mingguan</button>
+              </div>
+            </div>
+            <svg id="accumulated-bar-chart" viewBox="0 0 520 150" class="dock-svg"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DETAIL TITIK & ALARM >=80% (FR-03, FR-04, GAMBAR 6.2) -->
+      <section id="view-alerts" class="overlay-view hidden">
+        <div class="overlay-grid">
+          <div class="glass-panel span-5">
+            <div class="panel-head">
+              <div>
+                <h2 class="view-heading-sm">Antrean Peringatan Dini (≥80%)</h2>
+                <p class="view-desc">Pilih titik untuk melihat riwayat telemetri D1</p>
+              </div>
+              <span id="alert-pill-badge" class="mini-tag tag-contrast">2 Aktif</span>
+            </div>
+            <div id="alerts-list" class="alerts-stack"></div>
+          </div>
+
+          <div class="glass-panel span-7">
+            <div class="panel-head wrap">
+              <div>
+                <span id="det-id" class="mini-tag tag-sage">PTS-BDG-01</span>
+                <h2 id="det-name" class="view-heading">TPS Gedebage</h2>
+                <p id="det-meta" class="view-desc">ESP32 + Load Cell HX711 + DFRobot A02YYUW (IP67) • Status sensor online</p>
+              </div>
+              <button id="btn-dispatch" class="btn-contrast" type="button">Tugaskan Armada Angkut</button>
+            </div>
+
+            <div class="stat-trio">
+              <div class="stat-box">
+                <span>Kepenuhan Wadah</span>
+                <strong id="det-fill">92%</strong>
+                <small>Ambang peringatan ≥80%</small>
+              </div>
+              <div class="stat-box">
+                <span>Berat Terukur</span>
+                <strong id="det-weight">1.380 kg</strong>
+                <small>Galat target ≤±2% / ±0,5 kg</small>
+              </div>
+              <div class="stat-box">
+                <span>Jarak &amp; Koneksi Sensor</span>
+                <strong id="det-latency">18 cm • 18 dtk</strong>
+                <small>Interval 15 mnt (≤2 mnt tampil)</small>
+              </div>
+            </div>
+
+            <div class="detail-chart-box">
+              <div class="panel-head">
+                <strong class="panel-title">Tren Kepenuhan 8 Jam Terakhir (Database Telemetri D1)</strong>
+                <span class="threshold-note">Garis putus: Ambang 80%</span>
+              </div>
+              <svg id="detail-chart" viewBox="0 0 640 165" class="detail-svg"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INPUT PETUGAS TPS & MANUAL FALLBACK (FR-01, FR-02, FR-05, FR-06, GAMBAR 6.3) -->
+      <section id="view-input" class="overlay-view hidden">
+        <div class="overlay-grid">
+          <div class="glass-panel span-7">
+            <span class="mini-tag tag-sage">Aplikasi Petugas TPS • P4 → D2 Data Operasional</span>
+            <h2 class="view-heading">Formulir Pencatatan Operasional &amp; Manual Fallback</h2>
+            <p class="view-desc">Catat kategori sampah, ritase ke TPA Sarimukti, sampah teralihkan (diverted), atau pembaruan manual saat sensor/jaringan offline.</p>
+
+            <form id="ops-form" class="ops-form">
+              <div class="form-row cols-2">
+                <div class="field">
+                  <label for="f-point">ID Titik Kumpul (Kode QR)</label>
+                  <select id="f-point"></select>
+                </div>
+                <div class="field">
+                  <label for="f-category">Kategori Sampah (FR-02)</label>
+                  <select id="f-category">
+                    <option value="Organik">Organik</option>
+                    <option value="Daur Ulang">Daur Ulang</option>
+                    <option value="Residu">Residu / Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row cols-3">
+                <div class="field">
+                  <label for="f-weight">Berat Sampah (kg)</label>
+                  <input id="f-weight" type="number" min="1" max="5000" step="0.5" value="185" required />
+                </div>
+                <div class="field">
+                  <label for="f-source">Sumber Pengukuran</label>
+                  <select id="f-source">
+                    <option value="Manual Ukur (Timbangan)">Manual Ukur (Timbangan)</option>
+                    <option value="Sensor Load Cell (HX711)">Sensor Load Cell (HX711)</option>
+                    <option value="Manual Estimasi (Fallback)">Manual Estimasi (Fallback)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-fill">Update Kepenuhan (%)</label>
+                  <input id="f-fill" type="number" min="0" max="100" value="76" required />
+                </div>
+              </div>
+
+              <div class="form-row cols-2">
+                <div class="field">
+                  <label for="f-dest">Tujuan Penanganan (FR-05 / FR-06)</label>
+                  <select id="f-dest">
+                    <option value="Bank Sampah (Diverted)">Bank Sampah (Sampah Teralihkan)</option>
+                    <option value="Pengolahan Organik / Komposting (Diverted)">Pengolahan Organik / Komposting (Teralihkan)</option>
+                    <option value="TPA Regional Sarimukti (Ritase)">TPA Regional Sarimukti (Pengiriman Ritase)</option>
+                  </select>
+                </div>
+                <div class="field" id="trip-wrap">
+                  <label for="f-trip">Nomor Ritase (Jika ke TPA)</label>
+                  <input id="f-trip" type="text" placeholder="Contoh: RIT-BDG-135" />
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <label class="checkbox-label">
+                  <input id="f-fallback" type="checkbox" />
+                  <span>Tandai sebagai <strong>Manual Fallback</strong> (saat Wi-Fi/sensor gangguan)</span>
+                </label>
+                <button type="submit" class="btn-sage">Simpan ke Data Operasional (D2)</button>
+              </div>
+            </form>
+            <div id="form-toast" class="toast hidden"></div>
+          </div>
+
+          <div class="span-5 stack-col">
+            <div class="sage-feature-card">
+              <h3>Ketentuan Pencatatan</h3>
+              <p>Sesuai kebutuhan fungsional FR-01, FR-02, FR-05, dan FR-06.</p>
+              <ul class="clean-list">
+                <li>Sampah teralihkan (<em>diverted</em>) dicatat terpisah dari pengiriman ritase ke TPA Sarimukti.</li>
+                <li>Label sumber data memisahkan hasil ukur sensor/timbangan dari angka estimasi manual.</li>
+                <li>Pembaruan kepenuhan ≥80% otomatis memicu alarm prioritas di Dashboard DLH.</li>
+              </ul>
+            </div>
+            <div class="glass-panel">
+              <h3 class="panel-title">Ringkasan Operasional Hari Ini</h3>
+              <div id="input-side-summary" class="summary-rows"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LAPORAN CSV & HAK AKSES (FR-08, GAMBAR 6.4) -->
+      <section id="view-reports" class="overlay-view hidden">
+        <div class="glass-panel">
+          <div class="panel-head wrap">
+            <div>
+              <h2 class="view-heading">Rekapitulasi &amp; Ekspor Laporan (Gabungan D1 &amp; D2)</h2>
+              <p class="view-desc">Ekspor laporan harian/mingguan/bulanan ke CSV dengan kamus data baku</p>
+            </div>
+            <div class="toolbar-inline">
+              <select id="rep-filter" class="select-sm">
+                <option value="all">Semua Kategori</option>
+                <option value="Organik">Organik</option>
+                <option value="Daur Ulang">Daur Ulang</option>
+                <option value="Residu">Residu</option>
+              </select>
+              <button id="btn-export-csv" class="btn-sage" type="button">Unduh Laporan CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>ID Titik</th>
+                  <th>Kategori</th>
+                  <th class="text-right">Berat (kg)</th>
+                  <th>Tujuan / Ritase</th>
+                  <th>Sumber Data</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="overlay-grid cols-even">
+          <div class="glass-panel">
+            <div class="panel-head">
+              <h3 class="view-heading-sm">Kontrol Akses Peran (FR-08)</h3>
+              <span id="rbac-status-pill" class="mini-tag tag-sage">Mode Admin</span>
+            </div>
+            <div class="rbac-list">
+              <div class="rbac-item">
+                <span><strong>Admin DLH Kota Bandung</strong> — Pantau, Ekspor Laporan, Kelola Ambang ≥80%</span>
+                <strong class="txt-sage-dark">Penuh</strong>
+              </div>
+              <div class="rbac-item">
+                <span><strong>Operator TPS / Bank Sampah</strong> — Input D2, Manual Fallback, Lihat Alarm</span>
+                <strong class="txt-contrast">Terbatas</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <h3 class="view-heading-sm">Catatan Perubahan Data (Audit Log)</h3>
+            <div id="audit-log-list" class="audit-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <strong>EcoTrack IoT</strong>
+      <span>Pemantauan Timbulan, Kapasitas Titik Kumpul &amp; Aliran Sampah • Kota Bandung</span>
+      <small>© 2026 Kelompok 13 Kelas B • Data pilot disimulasikan untuk purwarupa</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/state.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

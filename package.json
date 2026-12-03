@@ -1,0 +1,20 @@
+{
+  "name": "ecotrack-iot-dashboard",
+  "version": "1.0.0",
+  "description": "EcoTrack IoT — Dashboard Pemantauan Timbulan, Kapasitas Titik Kumpul, dan Aliran Pengelolaan Sampah Kota Bandung (Kelompok 13)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "smart-city",
+    "smart-environment",
+    "iot",
+    "bandung",
+    "waste-management",
+    "ecotrack"
+  ],
+  "author": "Kelompok 13 - Kelas B (ITS)",
+  "license": "MIT"
+}
