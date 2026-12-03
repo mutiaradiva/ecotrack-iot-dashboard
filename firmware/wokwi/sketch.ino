@@ -25,7 +25,7 @@ const char* MQTT_TOPIC  = "ecotrack/kelompok13/bandung/telemetry";
 
 // === IDENTITAS TITIK PILOT (Ubah ke PTS-BDG-01 .. PTS-BDG-05 bila perlu) ===
 const char* POINT_ID         = "PTS-BDG-01"; // TPS Gedebage
-const float CONTAINER_H_CM   = 220.0;        // tinggi efektif wadah (cm)
+const float CONTAINER_H_CM   = 150.0;        // tinggi efektif kontainer arm-roll 6 m3 DLH (cm), alarm <= 30 cm
 const float MAX_WEIGHT_KG    = 1500.0;       // kapasitas berat maksimum kontainer TPS (kg)
 const float DEMO_WEIGHT_MULT = 30.0;         // 50 kg slider Wokwi x 30 = 1.500 kg kapasitas TPS
 const int   ALERT_THRESHOLD  = 80;           // ambang alarm kepenuhan/beban >= 80%
@@ -55,7 +55,6 @@ WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
 HX711 scale;
 LiquidCrystal_I2C lcd(0x27, 16, 2);
-
 unsigned long lastSendMs = 0;
 int lastSentFill = -1;
 float lastSentWeight = -1;
