@@ -195,7 +195,7 @@ void setup() {
 
   scale.begin(HX711_DT_PIN, HX711_SCK_PIN);
   scale.set_scale(420.0f); // skala bawaan HX711 50kg di Wokwi
-  scale.tare();
+  scale.set_offset(0);     // jangan tare() saat boot agar posisi slider sebelum restart tidak dianggap 0 kg
 
   WiFi.mode(WIFI_STA);
   mqtt.setServer(MQTT_BROKER, MQTT_PORT);
