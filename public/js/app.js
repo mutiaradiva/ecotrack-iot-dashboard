@@ -217,5 +217,17 @@
     populateFormSelects();
     bindEvents();
     showPage(pageFromHash());
+
+    // Start live MQTT listener for Wokwi ESP32 telemetry
+    if (window.EcoMqtt) {
+      EcoMqtt.connect((pt) => {
+        EcoState.ui.selectedPointId = pt.id;
+        if (EcoState.ui.page === 'dashboard') {
+          renderAll();
+        } else {
+          EcoSite.render(EcoState.ui.page);
+        }
+      });
+    }
   });
 })();

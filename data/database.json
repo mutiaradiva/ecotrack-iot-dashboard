@@ -26,26 +26,26 @@
       "type": "TPS Utama",
       "category": "Organik & Residu",
       "address": "Jl. Soekarno-Hatta, Kec. Gedebage, Kota Bandung",
-      "fill": 32,
-      "weight": 483,
+      "fill": 44,
+      "weight": 1500,
       "maxWeight": 1500,
-      "distanceCm": 150,
+      "distanceCm": 124,
       "containerHeightCm": 220,
-      "latencySec": 18,
+      "latencySec": 2,
       "online": true,
       "buffered": 0,
-      "lastUpdate": "Baru diangkut",
+      "lastUpdate": "Live Wokwi",
       "lat": -6.9504,
       "lng": 107.6942,
       "trend": [
-        59,
-        64,
-        71,
-        78,
-        83,
-        88,
-        92,
-        32
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
       ]
     },
     {
@@ -299,6 +299,30 @@
   ],
   "activities": [
     {
+      "user": "ESP32 Wokwi",
+      "role": "TPS Gedebage",
+      "action": "Alarm Kepenuhan 99% (≥80%) • 0 kg",
+      "time": "Live",
+      "color": "#5c2c35",
+      "initials": "IO"
+    },
+    {
+      "user": "ESP32 Wokwi",
+      "role": "TPS Gedebage",
+      "action": "Alarm Kepenuhan 99% (≥80%) • 0 kg",
+      "time": "Live",
+      "color": "#5c2c35",
+      "initials": "IO"
+    },
+    {
+      "user": "ESP32 Wokwi",
+      "role": "TPS Gedebage",
+      "action": "Alarm Kepenuhan 99% (≥80%) • 0 kg",
+      "time": "Live",
+      "color": "#5c2c35",
+      "initials": "IO"
+    },
+    {
       "user": "Armada DLH",
       "role": "Bank Sampah Cibeunying",
       "action": "Pengangkutan prioritas (-377 kg)",
@@ -372,6 +396,9 @@
     }
   ],
   "auditLogs": [
+    "20:11 • [Wokwi MQTT] Rule Engine memicu Alarm ≥80% pada PTS-BDG-01 (99%, 0 kg)",
+    "20:11 • [Wokwi MQTT] Rule Engine memicu Alarm ≥80% pada PTS-BDG-01 (99%, 0 kg)",
+    "20:11 • [Wokwi MQTT] Rule Engine memicu Alarm ≥80% pada PTS-BDG-01 (99%, 0 kg)",
     "18:10 • Armada DLH ditugaskan ke BS-BDG-03, kepenuhan turun menjadi 20%",
     "18:10 • Armada DLH ditugaskan ke PTS-BDG-02, kepenuhan turun menjadi 29%",
     "18:10 • Armada DLH ditugaskan ke PTS-BDG-04, kepenuhan turun menjadi 25%",

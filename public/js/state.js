@@ -186,5 +186,62 @@ window.EcoState = (() => {
     saveLocal();
   }
 
-  return { ui, getDB: () => db, init, postOperational, dispatchTruck, simulateWifi, saveLocal };
+  async function ingestTelemetry(payload) {
+    const pt = db.d1_telemetry_points.find((p) => p.id === payload.point_id);
+    if (!pt) return null;
+
+    const prevFill = pt.fill;
+    const fill = Math.min(100, Math.max(0, Math.round(Number(payload.fill_level_pct ?? pt.fill))));
+    const weight = Math.max(0, Math.round(Number(payload.weight_kg ?? pt.weight)));
+    const dist = Math.max(0, Math.round(Number(payload.distance_cm ?? pt.distanceCm)));
+
+    // Immediate local state update for instant UI responsiveness
+    pt.fill = fill;
+    pt.weight = weight;
+    pt.distanceCm = dist;
+    pt.online = true;
+    pt.buffered = 0;
+    pt.latencySec = 2;
+    pt.lastUpdate = 'Live Wokwi';
+    pt.trend = [...pt.trend.slice(1), fill];
+
+    if (fill >= db.meta.alertThresholdPct && prevFill < db.meta.alertThresholdPct) {
+      const hm = new Date().toTimeString().slice(0, 5);
+      db.activities.unshift({
+        user: 'ESP32 Wokwi',
+        role: pt.name,
+        action: `Alarm Kepenuhan ${fill}% (≥80%) • ${weight.toLocaleString('id-ID')} kg`,
+        time: 'Live',
+        color: '#5c2c35',
+        initials: 'IO'
+      });
+      db.auditLogs.unshift(`${hm} • [Wokwi MQTT] Alarm ≥80% aktif pada ${pt.id} (${fill}%, ${weight} kg)`);
+    }
+
+    // Persist to local Node.js backend (data/database.json) if running
+    if (ui.apiConnected) {
+      try {
+        const res = await fetch('/api/telemetry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            point_id: payload.point_id,
+            weight_kg: weight,
+            distance_cm: dist,
+            fill_level_pct: fill,
+            latency_sec: 2
+          })
+        });
+        if (res.ok) {
+          const out = await res.json();
+          db = out.state;
+        }
+      } catch (_) {}
+    } else {
+      saveLocal();
+    }
+    return pt;
+  }
+
+  return { ui, getDB: () => db, init, postOperational, dispatchTruck, simulateWifi, ingestTelemetry, saveLocal };
 })();

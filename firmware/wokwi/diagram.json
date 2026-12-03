@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "author": "Kelompok 13 - EcoTrack IoT Kota Bandung",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 40,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -125,
+      "left": -155,
+      "attrs": { "distance": "45" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "hx711",
+      "top": 120,
+      "left": -240,
+      "attrs": { "type": "50kg" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -135,
+      "left": 180,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 90,
+      "left": 235,
+      "attrs": { "color": "red", "label": "ALARM >=80%" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ok",
+      "top": 175,
+      "left": 235,
+      "attrs": { "color": "green", "label": "NORMAL" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 140,
+      "left": 165,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 220,
+      "left": 165,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v20", "h120" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v12", "h100" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "orange", [ "v40", "h250" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "yellow", [ "v30", "h240" ] ],
+
+    [ "hx711:VCC", "esp:3V3", "red", [ "h25", "v-70" ] ],
+    [ "hx711:GND", "esp:GND.2", "black", [ "h35", "v40" ] ],
+    [ "hx711:DT", "esp:19", "cyan", [ "h45", "v-15" ] ],
+    [ "hx711:SCK", "esp:23", "blue", [ "h55", "v-35" ] ],
+
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-30", "v300" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-40", "v170" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-20", "v210" ] ],
+    [ "lcd1:SCL", "esp:22", "purple", [ "h-10", "v180" ] ],
+
+    [ "esp:26", "r1:1", "red", [ "h-20", "v25", "h160" ] ],
+    [ "r1:2", "led_alarm:A", "red", [ "h10" ] ],
+    [ "led_alarm:C", "esp:GND.3", "black", [ "v15", "h-110" ] ],
+
+    [ "esp:25", "r2:1", "green", [ "h-25", "v100", "h165" ] ],
+    [ "r2:2", "led_ok:A", "green", [ "h10" ] ],
+    [ "led_ok:C", "esp:GND.3", "black", [ "v-10", "h-110" ] ]
+  ],
+  "dependencies": {}
+}

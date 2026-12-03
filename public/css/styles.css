@@ -251,6 +251,36 @@ body.solid-page-mode {
   color: var(--sage-deep);
   border-color: rgba(154, 160, 103, 0.45);
 }
+.status-tag.mqtt-alarm {
+  background: var(--contrast);
+  color: var(--white);
+  border-color: var(--contrast);
+}
+
+.mqtt-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(22, 19, 20, 0.28);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mqtt-toast.is-alarm {
+  background: var(--contrast);
+}
+.mqtt-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .btn-ghost {
   border: 1px solid var(--blush);

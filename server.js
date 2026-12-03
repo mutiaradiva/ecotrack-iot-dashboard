@@ -81,6 +81,44 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, readDB());
     }
 
+    // POST live telemetry from Wokwi / ESP32 MQTT (P1-P3 -> D1 Database Telemetri)
+    if (req.method === 'POST' && pathname === '/api/telemetry') {
+      const body = await parseBody(req);
+      const db = readDB();
+      const now = formatNow();
+      const point = db.d1_telemetry_points.find((p) => p.id === body.point_id);
+      if (!point) return sendJson(res, 404, { ok: false, error: 'Titik tidak ditemukan' });
+
+      const prevFill = point.fill;
+      const fill = Math.min(100, Math.max(0, Math.round(Number(body.fill_level_pct ?? point.fill))));
+      const weight = Math.max(0, Math.round(Number(body.weight_kg ?? point.weight)));
+      const dist = Math.max(0, Math.round(Number(body.distance_cm ?? point.distanceCm)));
+
+      point.fill = fill;
+      point.weight = weight;
+      point.distanceCm = dist;
+      point.online = true;
+      point.buffered = 0;
+      point.latencySec = Math.max(1, Number(body.latency_sec) || 2);
+      point.lastUpdate = 'Live Wokwi';
+      point.trend = [...point.trend.slice(1), fill];
+
+      if (fill >= db.meta.alertThresholdPct && prevFill < db.meta.alertThresholdPct) {
+        db.activities.unshift({
+          user: 'ESP32 Wokwi',
+          role: point.name,
+          action: `Alarm Kepenuhan ${fill}% (≥80%) • ${weight.toLocaleString('id-ID')} kg`,
+          time: 'Live',
+          color: '#5c2c35',
+          initials: 'IO'
+        });
+        db.auditLogs.unshift(`${now.hm} • [Wokwi MQTT] Rule Engine memicu Alarm ≥80% pada ${point.id} (${fill}%, ${weight} kg)`);
+      }
+
+      writeDB(db);
+      return sendJson(res, 200, { ok: true, point, state: db });
+    }
+
     // POST new operational input (P4 -> D2 Data Operasional)
     if (req.method === 'POST' && pathname === '/api/operational') {
       const body = await parseBody(req);
