@@ -26,10 +26,10 @@
       "type": "TPS Utama",
       "category": "Organik & Residu",
       "address": "Jl. Soekarno-Hatta, Kec. Gedebage, Kota Bandung",
-      "fill": 44,
-      "weight": 1500,
+      "fill": 60,
+      "weight": 875,
       "maxWeight": 1500,
-      "distanceCm": 124,
+      "distanceCm": 60,
       "containerHeightCm": 220,
       "latencySec": 2,
       "online": true,
@@ -44,8 +44,8 @@
         44,
         44,
         44,
-        44,
-        44
+        76,
+        60
       ]
     },
     {

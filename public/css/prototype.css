@@ -8,9 +8,6 @@ body.proto-active {
 body.proto-active .site-footer {
   display: none;
 }
-body.proto-active .site-nav-inner {
-  max-width: none;
-}
 
 .page-proto {
   position: fixed;

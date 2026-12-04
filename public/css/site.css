@@ -29,9 +29,7 @@ html { scroll-behavior: smooth; }
   padding: 0 24px;
 }
 .site-nav-inner {
-  max-width: 1360px;
   width: 100%;
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -360,9 +358,6 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; backgrou
 body.dash-active .site-footer { display: none; }
 
 /* ---------- DASHBOARD PAGE OVERRIDES ---------- */
-body.dash-active .site-nav-inner {
-  max-width: none;
-}
 .page-dash .hud-shell {
   padding-top: 74px !important;
   min-height: 100vh;
