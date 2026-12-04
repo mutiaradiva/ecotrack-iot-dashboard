@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
-  <link rel="stylesheet" href="css/site.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/site.css?v=7" />
+  <link rel="stylesheet" href="css/prototype.css?v=7" />
 </head>
 <body>
   <!-- FULL-SCREEN REAL BANDUNG MAP LAYER (hanya aktif di Dashboard > Dashboard DLH) -->
@@ -36,6 +37,10 @@
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           Profil &amp; Wilayah
         </a>
+        <a href="#prototype" class="nav-link" data-page="prototype">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" /><path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" /></svg>
+          Prototype 3D
+        </a>
         <a href="#dashboard" class="nav-link" data-page="dashboard">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
           Dashboard
@@ -58,6 +63,10 @@
           <a href="#dashboard" class="btn-hero-primary">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
             Jelajahi Dashboard
+          </a>
+          <a href="#prototype" class="btn-hero-glass">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" /><path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" /></svg>
+            Demo Prototype 3D
           </a>
           <a href="#profil" class="btn-hero-glass">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -148,7 +157,217 @@
     </div>
   </section>
 
-  <!-- ===================== PAGE 3: DASHBOARD (4 MODUL SESUAI BAB 6 PROPOSAL) ===================== -->
+  <!-- ===================== PAGE 3: PROTOTYPE 3D STUDIO (INTERACTIVE CAD + WOKWI DEMO) ===================== -->
+  <section id="page-prototype" class="site-page page-proto" data-page="prototype">
+    <div class="proto-studio">
+      <!-- Top Studio Bar -->
+      <div class="proto-topbar">
+        <div class="proto-top-left">
+          <span class="proto-unit-badge"><i class="proto-unit-dot"></i> ECOTRACK 3D CAD • PTS-BDG-01</span>
+          <span id="proto-alarm-pill" class="proto-alarm-pill">NORMAL (41%)</span>
+        </div>
+
+        <div class="proto-top-center">
+          <div class="proto-mode-group" role="group" aria-label="Mode Tampilan 3D">
+            <button class="proto-mode-btn active" type="button" data-mode="assembled">Utuh (Assembled)</button>
+            <button class="proto-mode-btn" type="button" data-mode="exploded">Bedah (Exploded)</button>
+            <button class="proto-mode-btn" type="button" data-mode="xray">Transparan (X-Ray)</button>
+          </div>
+        </div>
+
+        <div class="proto-top-right">
+          <button id="proto-btn-play" class="proto-btn-play" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            Play Demo
+          </button>
+          <button id="proto-btn-push" class="proto-btn-ghost" type="button" title="Kirim pembacaan sensor 3D ini ke Dashboard DLH">Kirim ke Dashboard</button>
+          <button id="proto-btn-reset" class="proto-btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Main 3-Column Interactive CAD Workspace -->
+      <div class="proto-workspace">
+        <!-- LEFT PANEL: PARAMETER & SIMULASI WOKWI -->
+        <aside class="proto-sidebar">
+          <div class="proto-card">
+            <div class="proto-card-head">
+              <h2 class="proto-card-title">Bedah Struktur (Explode)</h2>
+              <span id="proto-val-explode" class="proto-card-tag">0%</span>
+            </div>
+            <div class="proto-ctrl">
+              <input id="proto-range-explode" class="proto-range" type="range" min="0" max="100" value="0" />
+              <div class="proto-ctrl-hint"><span>Rakit Utuh</span><span>Bedah Penuh</span></div>
+            </div>
+          </div>
+
+          <div class="proto-card">
+            <div class="proto-card-head">
+              <h2 class="proto-card-title">Simulasi Sensor Wokwi</h2>
+              <span class="proto-card-tag">6 m³ • 150 cm</span>
+            </div>
+
+            <div class="proto-ctrl">
+              <div class="proto-ctrl-row">
+                <label for="proto-range-dist">Ultrasonik (HC-SR04)</label>
+                <span id="proto-val-dist" class="proto-ctrl-val">88 cm (41%)</span>
+              </div>
+              <input id="proto-range-dist" class="proto-range" type="range" min="3" max="150" value="88" />
+              <div class="proto-ctrl-hint"><span>3 cm (Penuh 98%)</span><span>Alarm ≤30 cm</span><span>150 cm (Kosong)</span></div>
+            </div>
+
+            <div class="proto-ctrl">
+              <div class="proto-ctrl-row">
+                <label for="proto-range-weight">Load Cell (HX711)</label>
+                <span id="proto-val-weight" class="proto-ctrl-val">18.0 kg → 540 kg (36%)</span>
+              </div>
+              <input id="proto-range-weight" class="proto-range" type="range" min="0" max="50" step="0.5" value="18" />
+              <div class="proto-ctrl-hint"><span>0 kg</span><span>Alarm ≥40 kg (1.200 kg)</span><span>50 kg</span></div>
+            </div>
+
+            <div class="proto-presets">
+              <button class="proto-preset-btn" type="button" data-dist="126" data-weight="7">Kosong (16%)</button>
+              <button class="proto-preset-btn" type="button" data-dist="48" data-weight="30">Waspada (68%)</button>
+              <button class="proto-preset-btn danger" type="button" data-dist="18" data-weight="28">Penuh Vol (88%)</button>
+              <button class="proto-preset-btn danger" type="button" data-dist="76" data-weight="45">Beban Berat (90%)</button>
+            </div>
+          </div>
+
+          <div class="proto-card">
+            <div class="proto-card-head">
+              <h2 class="proto-card-title">Output LCD &amp; LED Wokwi</h2>
+              <span class="proto-card-tag">I2C 0x27</span>
+            </div>
+            <div id="proto-lcd-text" class="wokwi-lcd-box">PTS-BDG-01  41% 
+ 540kg NORMAL  </div>
+            <div class="wokwi-leds-row">
+              <div class="wokwi-led-item"><i id="proto-led-green" class="w-led green on"></i><span>LED Hijau (GPIO 25)</span></div>
+              <div class="wokwi-led-item"><i id="proto-led-red" class="w-led red"></i><span>LED Merah (GPIO 26)</span></div>
+            </div>
+
+            <label class="proto-toggle-row">
+              <span>Koneksi Wi-Fi / MQTT Online</span>
+              <input id="proto-chk-wifi" type="checkbox" checked />
+            </label>
+            <label class="proto-toggle-row">
+              <span>Sinkron Otomatis ke Dashboard</span>
+              <input id="proto-chk-sync" type="checkbox" />
+            </label>
+
+            <div id="proto-serial-log" class="proto-serial">[READY] Simulasi 3D EcoTrack IoT siap...</div>
+          </div>
+        </aside>
+
+        <!-- CENTER: INTERACTIVE 3D THREE.JS VIEWPORT -->
+        <div class="proto-viewport-wrap">
+          <canvas id="proto-3d-canvas" aria-label="Viewport 3D Prototype EcoTrack IoT"></canvas>
+
+          <div class="proto-viewport-hud-top">
+            <span class="proto-vp-chip">3D VIEWPORT • <span id="proto-vp-focus">EcoTrack IoT — Unit PTS-BDG-01</span></span>
+            <div class="proto-cam-pills">
+              <button class="proto-cam-btn active" type="button" data-cam="all">Isometrik</button>
+              <button class="proto-cam-btn" type="button" data-cam="iot">Box IoT</button>
+              <button class="proto-cam-btn" type="button" data-cam="ultrasonic">Ultrasonik</button>
+              <button class="proto-cam-btn" type="button" data-cam="loadcell">Load Cell</button>
+              <button class="proto-cam-btn" type="button" data-cam="top">Atas</button>
+            </div>
+          </div>
+
+          <div class="proto-vp-metrics">
+            <div class="proto-vp-metric"><span>Kepenuhan</span><strong id="proto-vp-fill">41%</strong></div>
+            <div class="proto-vp-metric"><span>Berat Total</span><strong id="proto-vp-weight">540 kg</strong></div>
+            <div class="proto-vp-metric"><span>Jarak Sensor</span><strong id="proto-vp-dist">88 cm</strong></div>
+          </div>
+
+          <div class="proto-demo-banner">
+            <div class="proto-demo-banner-head">
+              <span id="proto-demo-step" class="proto-demo-step">Mode Interaktif • Siap Diputar</span>
+              <span class="proto-demo-hint">Drag: Putar 360° • Scroll: Zoom • Klik komponen: Inspeksi</span>
+            </div>
+            <p id="proto-demo-text" class="proto-demo-text">Klik <strong>Play Demo</strong> di kanan atas untuk memutar skenario lengkap 5 tahap (Body → Bedah IoT Wokwi → Pengisian → Alarm ≥80% → Pengangkutan), atau klik <strong>Bedah (Exploded)</strong> untuk melihat isi rangkaian secara manual.</p>
+            <div class="proto-demo-bar"><i id="proto-demo-progress"></i></div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: INSPEKTOR KOMPONEN & PINOUT WOKWI -->
+        <aside class="proto-sidebar proto-sidebar-right">
+          <div class="proto-card">
+            <div class="proto-card-head">
+              <h2 class="proto-card-title">Inspektor Komponen</h2>
+              <span class="proto-card-tag">Klik di 3D</span>
+            </div>
+            <div id="proto-spec-box" class="proto-spec-box"></div>
+          </div>
+
+          <div class="proto-card">
+            <div class="proto-card-head">
+              <h2 class="proto-card-title">Daftar Bagian (7 Subsistem)</h2>
+              <span class="proto-card-tag">Wokwi + Body</span>
+            </div>
+            <div class="proto-parts-list">
+              <button class="proto-part-btn active" type="button" data-part="all">
+                <div><b>Assembly Lengkap</b><small>Kontainer 6 m³ + IoT + Platform</small></div>
+                <i class="proto-part-dot" style="background:#9aa067"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="body">
+                <div><b>Body Kontainer Arm-Roll 6 m³</b><small>Rangka UNP, hook-lift, QR PTS-BDG-01</small></div>
+                <i class="proto-part-dot" style="background:#737f4a"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="esp32">
+                <div><b>ESP32 DevKit v4 + Box IP67</b><small>Mikrokontroler Wi-Fi + MQTT + Buffer</small></div>
+                <i class="proto-part-dot" style="background:#d9b24c"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="ultrasonic">
+                <div><b>Ultrasonik HC-SR04 / A02YYUW</b><small>GPIO 5 (TRIG) &amp; GPIO 18 (ECHO)</small></div>
+                <i class="proto-part-dot" style="background:#3498db"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="loadcell">
+                <div><b>4× Load Cell + HX711</b><small>GPIO 19 (DT) &amp; GPIO 23 (SCK)</small></div>
+                <i class="proto-part-dot" style="background:#26d0ce"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="lcd">
+                <div><b>LCD 16×2 I2C (0x27)</b><small>GPIO 21 (SDA) &amp; GPIO 22 (SCL)</small></div>
+                <i class="proto-part-dot" style="background:#78d64b"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="leds">
+                <div><b>LED Alarm &amp; Normal (220Ω)</b><small>GPIO 26 Merah ≥80% • GPIO 25 Hijau</small></div>
+                <i class="proto-part-dot" style="background:#ff3b5c"></i>
+              </button>
+              <button class="proto-part-btn" type="button" data-part="waste">
+                <div><b>Tumpukan Sampah &amp; Sonar</b><small>Level dinamis &amp; gelombang ukur</small></div>
+                <i class="proto-part-dot" style="background:#a68d65"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Subsystem Selector Bar (AeroCraft Style) -->
+      <div class="proto-bottombar" role="tablist" aria-label="Subsistem Prototype">
+        <button class="proto-sub-tab active" type="button" data-sub="all">
+          <span>MOD-00</span>
+          <strong>ASSEMBLY LENGKAP</strong>
+        </button>
+        <button class="proto-sub-tab" type="button" data-sub="body">
+          <span>MOD-01</span>
+          <strong>BODY KONTAINER 6 m³</strong>
+        </button>
+        <button class="proto-sub-tab" type="button" data-sub="iot">
+          <span>MOD-02</span>
+          <strong>BOX IOT (ESP32 + LCD + LED)</strong>
+        </button>
+        <button class="proto-sub-tab" type="button" data-sub="ultrasonic">
+          <span>MOD-03</span>
+          <strong>SENSOR ULTRASONIK</strong>
+        </button>
+        <button class="proto-sub-tab" type="button" data-sub="loadcell">
+          <span>MOD-04</span>
+          <strong>PLATFORM LOAD CELL</strong>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 4: DASHBOARD (4 MODUL SESUAI BAB 6 PROPOSAL) ===================== -->
   <section id="page-dashboard" class="site-page page-dash" data-page="dashboard">
     <div class="hud-shell">
 
@@ -515,11 +734,13 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" crossorigin=""></script>
-  <script src="js/state.js?v=6"></script>
-  <script src="js/charts.js?v=6"></script>
-  <script src="js/views.js?v=6"></script>
-  <script src="js/site.js?v=6"></script>
-  <script src="js/mqtt-client.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js" crossorigin=""></script>
+  <script src="js/state.js?v=7"></script>
+  <script src="js/charts.js?v=7"></script>
+  <script src="js/views.js?v=7"></script>
+  <script src="js/site.js?v=7"></script>
+  <script src="js/prototype3d.js?v=7"></script>
+  <script src="js/mqtt-client.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

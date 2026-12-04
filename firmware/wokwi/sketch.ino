@@ -26,7 +26,7 @@ const char* MQTT_TOPIC  = "ecotrack/kelompok13/bandung/telemetry";
 // === IDENTITAS TITIK PILOT (Ubah ke PTS-BDG-01 .. PTS-BDG-05 bila perlu) ===
 const char* POINT_ID         = "PTS-BDG-01"; // TPS Gedebage
 const float CONTAINER_H_CM   = 150.0;        // tinggi efektif kontainer arm-roll 6 m3 DLH (cm), alarm <= 30 cm
-const float MAX_WEIGHT_KG    = 1500.0;       // kapasitas berat maksimum kontainer TPS (kg)
+const float MAX_WEIGHT_KG    = 1500.0;       // kapasitas berat efektif kontainer 6 m3 (kg), alarm >= 1.200 kg
 const float DEMO_WEIGHT_MULT = 30.0;         // 50 kg slider Wokwi x 30 = 1.500 kg kapasitas TPS
 const int   ALERT_THRESHOLD  = 80;           // ambang alarm kepenuhan/beban >= 80%
 
@@ -133,9 +133,10 @@ void flushBuffer() {
 void ensureConnected() {
   if (WiFi.status() != WL_CONNECTED) {
     Serial.print("Menghubungkan Wi-Fi ");
-    WiFi.begin(WIFI_SSID, WIFI_PASS);
+    // Channel 6 adalah channel bawaan Wokwi-GUEST agar koneksi langsung nyambung tanpa scan lama
+    WiFi.begin(WIFI_SSID, WIFI_PASS, 6);
     int tries = 0;
-    while (WiFi.status() != WL_CONNECTED && tries < 20) {
+    while (WiFi.status() != WL_CONNECTED && tries < 40) {
       delay(250);
       Serial.print(".");
       tries++;

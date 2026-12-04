@@ -1,6 +1,6 @@
 // EcoTrack IoT — Controller: router halaman website + dashboard interaktif
 (() => {
-  const PAGES = ['beranda', 'profil', 'dashboard'];
+  const PAGES = ['beranda', 'profil', 'prototype', 'dashboard'];
   const TABS = ['overview', 'alerts', 'input', 'reports'];
 
   function handleBarClick(idx) {
@@ -44,7 +44,15 @@
       a.classList.toggle('active', a.dataset.page === page);
     });
     document.body.classList.toggle('dash-active', page === 'dashboard');
+    document.body.classList.toggle('proto-active', page === 'prototype');
     window.scrollTo(0, 0);
+
+    if (page === 'prototype') {
+      updateMapVisibility();
+      if (window.EcoProto3D) EcoProto3D.mount();
+      return;
+    }
+    if (window.EcoProto3D) EcoProto3D.unmount();
 
     if (page === 'dashboard') {
       switchTab(EcoState.ui.activeTab || 'overview');
@@ -222,9 +230,10 @@
     if (window.EcoMqtt) {
       EcoMqtt.connect((pt) => {
         EcoState.ui.selectedPointId = pt.id;
+        if (window.EcoProto3D) EcoProto3D.onExternalTelemetry(pt);
         if (EcoState.ui.page === 'dashboard') {
           renderAll();
-        } else {
+        } else if (EcoState.ui.page !== 'prototype') {
           EcoSite.render(EcoState.ui.page);
         }
       });

@@ -1,0 +1,747 @@
+/* EcoTrack IoT — Halaman Prototype 3D Interactive CAD & Wokwi Studio
+   Harmoni dengan palet EcoTrack (sage #9aa067, gelap #141812, blush #e7dcd9, burgundy #5c2c35) */
+
+body.proto-active {
+  overflow: hidden;
+  background: #10140f;
+}
+body.proto-active .site-footer {
+  display: none;
+}
+body.proto-active .site-nav-inner {
+  max-width: none;
+}
+
+.page-proto {
+  position: fixed;
+  inset: 62px 0 0 0;
+  background: #10140f;
+  color: #eef2e6;
+  overflow: hidden;
+}
+
+.proto-studio {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 56px;
+  height: 100%;
+  width: 100%;
+}
+
+/* ---------- TOP STUDIO TOOLBAR ---------- */
+.proto-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  background: #171c15;
+  border-bottom: 1px solid rgba(154, 160, 103, 0.22);
+}
+
+.proto-top-left,
+.proto-top-center,
+.proto-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proto-unit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(154, 160, 103, 0.16);
+  border: 1px solid rgba(154, 160, 103, 0.35);
+  color: #dbe2b6;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.proto-unit-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9aa067;
+  box-shadow: 0 0 8px #9aa067;
+}
+
+.proto-alarm-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(154, 160, 103, 0.22);
+  color: #d7e0a8;
+  border: 1px solid rgba(154, 160, 103, 0.45);
+  transition: all 0.2s;
+}
+.proto-alarm-pill.is-alarm {
+  background: #5c2c35;
+  color: #fff;
+  border-color: #d96b7c;
+  box-shadow: 0 0 14px rgba(180, 56, 76, 0.55);
+  animation: protoPulse 1.1s infinite;
+}
+@keyframes protoPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+
+.proto-mode-group {
+  display: inline-flex;
+  background: #0e120d;
+  border: 1px solid rgba(154, 160, 103, 0.22);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 3px;
+}
+.proto-mode-btn {
+  border: 0;
+  background: transparent;
+  color: #b4bca0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.proto-mode-btn:hover {
+  color: #fff;
+  background: rgba(154, 160, 103, 0.15);
+}
+.proto-mode-btn.active {
+  background: #9aa067;
+  color: #141812;
+}
+
+.proto-btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, #9aa067, #7a8347);
+  color: #12150e;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px -4px rgba(154, 160, 103, 0.55);
+  transition: transform 0.15s, filter 0.15s;
+}
+.proto-btn-play:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.proto-btn-play.is-playing {
+  background: #5c2c35;
+  color: #fff;
+  box-shadow: 0 4px 16px -4px rgba(160, 50, 70, 0.65);
+}
+
+.proto-btn-ghost {
+  border: 1px solid rgba(154, 160, 103, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce2cc;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.proto-btn-ghost:hover {
+  background: rgba(154, 160, 103, 0.18);
+  border-color: rgba(154, 160, 103, 0.6);
+}
+.proto-btn-ghost.active {
+  background: rgba(154, 160, 103, 0.28);
+  border-color: #9aa067;
+  color: #fff;
+}
+
+/* ---------- MAIN 3-COLUMN CAD WORKSPACE ---------- */
+.proto-workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr) 310px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.proto-sidebar {
+  background: #151a13;
+  border-right: 1px solid rgba(154, 160, 103, 0.18);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.proto-sidebar-right {
+  border-right: 0;
+  border-left: 1px solid rgba(154, 160, 103, 0.18);
+}
+.proto-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.proto-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(154, 160, 103, 0.3);
+  border-radius: 999px;
+}
+
+.proto-card {
+  background: #1c2219;
+  border: 1px solid rgba(154, 160, 103, 0.2);
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+.proto-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.proto-card-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c2ca9a;
+}
+.proto-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(154, 160, 103, 0.16);
+  color: #d6deb0;
+}
+
+/* Sliders */
+.proto-ctrl {
+  margin-bottom: 11px;
+}
+.proto-ctrl:last-child {
+  margin-bottom: 0;
+}
+.proto-ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+}
+.proto-ctrl-row label {
+  color: #d0d6c2;
+  font-weight: 500;
+}
+.proto-ctrl-val {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #eef2e6;
+}
+.proto-ctrl-val.warn {
+  color: #f398a6;
+}
+
+.proto-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #0f130d;
+  border: 1px solid rgba(154, 160, 103, 0.25);
+  outline: none;
+}
+.proto-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #9aa067;
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(154, 160, 103, 0.65);
+}
+.proto-ctrl-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #8f987c;
+  margin-top: 3px;
+}
+
+.proto-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.proto-preset-btn {
+  border: 1px solid rgba(154, 160, 103, 0.26);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d8dfca;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.proto-preset-btn:hover {
+  background: rgba(154, 160, 103, 0.2);
+  border-color: #9aa067;
+  color: #fff;
+}
+.proto-preset-btn.danger:hover {
+  background: rgba(92, 44, 53, 0.7);
+  border-color: #d96b7c;
+}
+
+/* Virtual Wokwi LCD & LED Preview */
+.wokwi-lcd-box {
+  background: #233018;
+  border: 3px solid #2b3228;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #a9ff4d;
+  text-shadow: 0 0 6px rgba(169, 255, 77, 0.45);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.06em;
+  white-space: pre;
+}
+
+.wokwi-leds-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.wokwi-led-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #121710;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 10.5px;
+  color: #b7bfaa;
+}
+.w-led {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #333;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.w-led.green.on {
+  background: #48e578;
+  box-shadow: 0 0 12px #48e578;
+}
+.w-led.red.on {
+  background: #ff3b5c;
+  box-shadow: 0 0 14px #ff3b5c;
+}
+
+.proto-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #121710;
+  border: 1px solid rgba(154, 160, 103, 0.18);
+  font-size: 11px;
+  color: #d6dcc8;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.proto-toggle-row input {
+  accent-color: #9aa067;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.proto-serial {
+  margin-top: 8px;
+  background: #0c0f0a;
+  border: 1px solid rgba(154, 160, 103, 0.2);
+  border-radius: 9px;
+  padding: 8px 9px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #b8d88a;
+  max-height: 110px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+
+/* ---------- CENTER 3D VIEWPORT ---------- */
+.proto-viewport-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 42%, #242c21 0%, #151a13 62%, #0d100c 100%);
+  overflow: hidden;
+}
+
+#proto-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#proto-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.proto-viewport-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+.proto-vp-chip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(18, 23, 16, 0.82);
+  border: 1px solid rgba(154, 160, 103, 0.3);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  color: #dce3c6;
+}
+.proto-cam-pills {
+  pointer-events: auto;
+  display: flex;
+  gap: 5px;
+}
+.proto-cam-btn {
+  border: 1px solid rgba(154, 160, 103, 0.28);
+  background: rgba(18, 23, 16, 0.8);
+  color: #cad2b5;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.15s;
+}
+.proto-cam-btn:hover,
+.proto-cam-btn.active {
+  background: #9aa067;
+  color: #12160f;
+  border-color: #9aa067;
+}
+
+/* Telemetry Overlay Mini Badges in Viewport */
+.proto-vp-metrics {
+  position: absolute;
+  top: 52px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+.proto-vp-metric {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(18, 23, 16, 0.82);
+  border: 1px solid rgba(154, 160, 103, 0.24);
+  backdrop-filter: blur(8px);
+}
+.proto-vp-metric span {
+  display: block;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a6b08c;
+}
+.proto-vp-metric strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+.proto-vp-metric strong.is-alarm {
+  color: #ff8096;
+}
+
+/* Demo Narration Banner (Bottom of Viewport) */
+.proto-demo-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 6;
+  background: rgba(18, 23, 16, 0.9);
+  border: 1px solid rgba(154, 160, 103, 0.45);
+  border-radius: 14px;
+  padding: 11px 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.proto-demo-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.proto-demo-step {
+  font-size: 11px;
+  font-weight: 700;
+  color: #c9d298;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.proto-demo-hint {
+  font-size: 10.5px;
+  color: #9ba587;
+}
+.proto-demo-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #f0f4e8;
+}
+.proto-demo-bar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.proto-demo-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9aa067, #d2dc95);
+  transition: width 0.2s linear;
+}
+
+/* ---------- RIGHT INSPECTOR PANEL ---------- */
+.proto-spec-box {
+  background: #121710;
+  border: 1px solid rgba(154, 160, 103, 0.28);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.proto-spec-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(154, 160, 103, 0.22);
+  color: #d9e2ae;
+  margin-bottom: 6px;
+}
+.proto-spec-box h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.proto-spec-box p {
+  margin: 0 0 9px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #c2cab1;
+}
+.proto-pin-list {
+  display: grid;
+  gap: 5px;
+}
+.proto-pin-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.proto-pin-row span {
+  color: #9ba488;
+}
+.proto-pin-row strong {
+  color: #eef3e1;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  text-align: right;
+}
+
+.proto-parts-list {
+  display: grid;
+  gap: 6px;
+}
+.proto-part-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 160, 103, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: #dce2cc;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.proto-part-btn:hover {
+  background: rgba(154, 160, 103, 0.14);
+  border-color: rgba(154, 160, 103, 0.45);
+}
+.proto-part-btn.active {
+  background: rgba(154, 160, 103, 0.24);
+  border-color: #9aa067;
+  color: #fff;
+}
+.proto-part-btn b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.proto-part-btn small {
+  display: block;
+  font-size: 10px;
+  color: #9ca589;
+}
+.proto-part-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- BOTTOM SUBSYSTEM BAR (AeroCraft Style) ---------- */
+.proto-bottombar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #171c15;
+  border-top: 1px solid rgba(154, 160, 103, 0.22);
+}
+.proto-sub-tab {
+  position: relative;
+  border: 0;
+  border-right: 1px solid rgba(154, 160, 103, 0.14);
+  background: transparent;
+  color: #a6b092;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.proto-sub-tab:last-child {
+  border-right: 0;
+}
+.proto-sub-tab span {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+.proto-sub-tab strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.proto-sub-tab:hover {
+  background: rgba(154, 160, 103, 0.1);
+  color: #fff;
+}
+.proto-sub-tab.active {
+  background: rgba(154, 160, 103, 0.18);
+  color: #eef4d6;
+}
+.proto-sub-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #9aa067;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1180px) {
+  .proto-workspace {
+    grid-template-columns: 270px minmax(0, 1fr) 270px;
+  }
+}
+@media (max-width: 960px) {
+  body.proto-active {
+    overflow: auto;
+  }
+  .page-proto {
+    position: relative;
+    inset: auto;
+    padding-top: 62px;
+    min-height: 100vh;
+  }
+  .proto-studio {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .proto-topbar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    height: auto;
+  }
+  .proto-workspace {
+    grid-template-columns: 1fr;
+  }
+  .proto-viewport-wrap {
+    height: 480px;
+    order: -1;
+  }
+  .proto-bottombar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
